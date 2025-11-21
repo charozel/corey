@@ -10,20 +10,13 @@ export default function Footer() {
     <motion.footer
       initial={{ y: 200, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true }}
       transition={{ duration: 0.8, ease: "easeOut" }}
-      className="relative w-full bg-black text-white pt-24 pb-12 border-t border-white/10"
+      className="relative w-full bg-black text-white pt-16 pb-20 border-t border-white/10 overflow-hidden"
     >
-      {/* Giant Background Name */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <p className="text-[16vw] md:text-[10vw] font-black opacity-[0.03] tracking-tight select-none">
-          COREY MANDELL
-        </p>
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-6">
+      <div className="relative max-w-7xl mx-auto px-6 z-10">
         {/* Newsletter */}
-        <div className="mb-20 max-w-xl">
+        <div className="mb-16 max-w-xl">
           <h3 className="text-xl tracking-wide mb-4">Newsletter</h3>
           <p className="text-white/60 mb-6 text-sm">
             Insights, tools, scripts, workshops & exclusive writing resources.
@@ -53,11 +46,31 @@ export default function Footer() {
             <Link href="/contact">Contact</Link>
           </div>
 
-          <p className="text-white/40 mt-4 md:mt-0">
+          <p className="text-white/40">
             © {year} Corey Mandell. All Rights Reserved.
           </p>
         </div>
       </div>
+
+      {/* Giant Faded Background Name — NOW BEHIND, NOT ADDING HEIGHT */}
+      <motion.div
+        initial={{ y: 100, opacity: 0 }}
+        whileInView={{ y: 0, opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2, ease: "easeOut" }}
+        className="absolute inset-0 flex items-end justify-center pointer-events-none z-0"
+      >
+        <p
+          className="text-[20vw] md:text-[12vw] font-black uppercase tracking-tight select-none leading-none"
+          style={{
+            background: "linear-gradient(to top, rgba(255,255,255,0.08), rgba(255,255,255,0))",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+          }}
+        >
+          COREY MANDELL
+        </p>
+      </motion.div>
     </motion.footer>
   );
 }

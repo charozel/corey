@@ -1,4 +1,3 @@
-// components/FirstLoadIntro.tsx
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -8,8 +7,7 @@ type Props = { onComplete: () => void };
 
 export default function FirstLoadIntro({ onComplete }: Props) {
   const [phase, setPhase] = useState<"type" | "reveal" | "done">("type");
-  const labelRef = useRef<HTMLDivElement | null>(null);
-  const titleRef = useRef<HTMLHeadingElement | null>(null);
+  const labelRef = useRef<HTMLDivElement>(null);
 
   // Typewriter for "FADE IN:"
   useEffect(() => {
@@ -17,12 +15,14 @@ export default function FirstLoadIntro({ onComplete }: Props) {
     const text = "FADE IN:";
     const interval = setInterval(() => {
       if (!labelRef.current) return;
-      labelRef.current.textContent = text.slice(0, ++idx);
+      labelRef.current.textContent = text.slice(0, idx + 1);
+      idx++;
       if (idx >= text.length) {
         clearInterval(interval);
         setTimeout(() => setPhase("reveal"), 400); // small pause then reveal
       }
     }, 55);
+
     return () => clearInterval(interval);
   }, []);
 
@@ -30,11 +30,10 @@ export default function FirstLoadIntro({ onComplete }: Props) {
   useEffect(() => {
     if (phase !== "reveal") return;
     const timer = setTimeout(() => {
-      // start fade-out after reveal
       setPhase("done");
-      // ensure onComplete fires after the out animation completes (match duration below)
-      setTimeout(() => onComplete(), 650);
+      setTimeout(() => onComplete(), 650); // match fade-out duration
     }, 1400); // visible during reveal phase
+
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
@@ -43,10 +42,11 @@ export default function FirstLoadIntro({ onComplete }: Props) {
     <AnimatePresence>
       {phase !== "done" && (
         <motion.div
+          key="intro-wrapper"
           initial={{ opacity: 1 }}
           animate={{ opacity: phase === "done" ? 0 : 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#0f0f0f] text-[#eae7d7]"
+          className="fixed inset-0 z-99999 flex items-center justify-center bg-[#0f0f0f] text-[#eae7d7]"
           style={{ WebkitFontSmoothing: "antialiased" }}
         >
           <div className="text-center px-6">
@@ -56,13 +56,12 @@ export default function FirstLoadIntro({ onComplete }: Props) {
               aria-hidden
             />
             <motion.h1
-              ref={titleRef}
               initial={{ y: 20, opacity: 0, scale: 0.98 }}
-              animate={
-                phase === "reveal"
-                  ? { y: 0, opacity: 1, scale: 1 }
-                  : { y: -20, opacity: 0, scale: 0.98 }
-              }
+              animate={{
+                y: phase === "reveal" ? 0 : -20,
+                opacity: phase === "reveal" ? 1 : 0,
+                scale: 1,
+              }}
               transition={{ duration: 0.7, ease: "easeOut" }}
               className="font-black text-[10vw] sm:text-[8vw] md:text-[6.5vw] leading-tight tracking-tight text-[#FB3802] uppercase select-none"
             >
